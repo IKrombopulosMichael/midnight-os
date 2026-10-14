@@ -1,0 +1,102 @@
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background-color: var(--raise);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+}
+
+.sidebar-logo {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0 24px 20px 24px;
+  margin-bottom: 8px;
+  letter-spacing: 0.01em;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+  border-left: 2px solid transparent;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.sidebar-item:hover {
+  color: var(--bone);
+}
+
+.sidebar-item.active {
+  color: var(--bone);
+  border-left: 2px solid var(--rust);
+  background-color: transparent;
+}
+
+.logo-bracket,
+.logo-underscore,
+.logo-club {
+  color: var(--rust);
+}
+
+.logo-midnight {
+  color: var(--bone);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 24px 0 24px;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar-user {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.sidebar-user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bone);
+}
+
+.sidebar-user-role {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.sidebar-logout {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sidebar-logout:hover {
+  color: var(--alarm);
+}

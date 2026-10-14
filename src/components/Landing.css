@@ -1,0 +1,47 @@
+.landing-screen {
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--carbon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-card {
+  background-color: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(234, 90, 61, 0.08), 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.landing-logo {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.landing-tagline {
+  color: var(--bone);
+  opacity: 0.65;
+  font-size: 14px;
+  margin-bottom: 32px;
+  letter-spacing: 0.02em;
+}
+
+.landing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 240px;
+}
+
+.landing-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+}
