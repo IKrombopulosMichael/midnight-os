@@ -23,9 +23,26 @@ function Staff({ currentUser }) {
 
   const isHR = currentUser.accessRole === 'hr';
   const isOwner = currentUser.accessRole === 'owner';
+  const isManager = currentUser.accessRole === 'manager';
+
+  // Only Owner and Manager can create accounts directly.
+  // HR's job is approving people who signed up themselves.
+  const canAddStaff = isOwner || isManager;
+
+  // Only an Owner can hand out the Owner role.
+  const assignableRoles = isOwner
+    ? ['owner', 'manager', 'hr', 'staff']
+    : ['manager', 'hr', 'staff'];
+
+  const roleLabels = { owner: 'Owner', manager: 'Manager', hr: 'HR', staff: 'Staff' };
 
   const pendingStaff = staff.filter((p) => p.accessRole === 'pending');
   const approvedStaff = staff.filter((p) => p.accessRole !== 'pending');
+
+  // Non-owners can't open or edit an Owner's record.
+  function canOpen(person) {
+    return isOwner || person.accessRole !== 'owner';
+  }
 
   function openIssueCount(personId) {
     return feedbackItems.filter(
@@ -37,6 +54,7 @@ function Staff({ currentUser }) {
   }
 
   function startAdding() {
+    if (!canAddStaff) return;
     setEditingStaff({
       id: Date.now(),
       name: '',
@@ -52,6 +70,7 @@ function Staff({ currentUser }) {
   }
 
   function startEditing(person) {
+    if (!canOpen(person)) return;
     setEditingStaff({ email: '', ...person });
     setConfirmPin(person.pin);
     setPinError('');
@@ -78,6 +97,15 @@ function Staff({ currentUser }) {
       setPinError('Email cannot be empty.');
       return;
     }
+    if (!editingStaff.name.trim()) {
+      setPinError('Name cannot be empty.');
+      return;
+    }
+    // Safety net: only an Owner can save an Owner role.
+    if (editingStaff.accessRole === 'owner' && !isOwner) {
+      setPinError('Only an Owner can assign the Owner role.');
+      return;
+    }
 
     if (isAdding) {
       setStaff((prev) => [...prev, editingStaff]);
@@ -100,6 +128,8 @@ function Staff({ currentUser }) {
   }
 
   function quickApprove(person, role) {
+    // Safety net: pending approval can never grant Owner unless the approver is an Owner.
+    if (role === 'owner' && !isOwner) return;
     setStaff((prev) =>
       prev.map((p) => (p.id === person.id ? { ...p, accessRole: role } : p))
     );
@@ -116,9 +146,11 @@ function Staff({ currentUser }) {
           <h1>Staff</h1>
           <p>Team members, roles, access levels, and start dates.</p>
         </div>
-        <button className="btn-primary" onClick={startAdding}>
-          + Add Staff
-        </button>
+        {canAddStaff && (
+          <button className="btn-primary" onClick={startAdding}>
+            + Add Staff
+          </button>
+        )}
       </div>
 
       {isHR && pendingStaff.length > 0 && (
@@ -149,10 +181,11 @@ function Staff({ currentUser }) {
                     <option value="" disabled>
                       Assign role...
                     </option>
-                    <option value="owner">Owner</option>
-                    <option value="manager">Manager</option>
-                    <option value="hr">HR</option>
-                    <option value="staff">Staff</option>
+                    {assignableRoles.map((role) => (
+                      <option key={role} value={role}>
+                        {roleLabels[role]}
+                      </option>
+                    ))}
                   </select>
                   <button className="btn-danger btn-small" onClick={() => rejectPending(person.id)}>
                     Reject
@@ -169,7 +202,12 @@ function Staff({ currentUser }) {
       </h2>
       <div className="product-list">
         {approvedStaff.map((person) => (
-          <div key={person.id} className="product-card" onClick={() => startEditing(person)}>
+          <div
+            key={person.id}
+            className="product-card"
+            style={{ cursor: canOpen(person) ? 'pointer' : 'default' }}
+            onClick={() => startEditing(person)}
+          >
             <div className="product-info">
               <h3>{person.name}</h3>
               <p>
@@ -227,11 +265,13 @@ function Staff({ currentUser }) {
             <select
               value={editingStaff.accessRole}
               onChange={(e) => updateField('accessRole', e.target.value)}
+              disabled={!isAdding && editingStaff.id === currentUser.id}
             >
-              <option value="owner">Owner</option>
-              <option value="manager">Manager</option>
-              <option value="hr">HR</option>
-              <option value="staff">Staff</option>
+              {assignableRoles.map((role) => (
+                <option key={role} value={role}>
+                  {roleLabels[role]}
+                </option>
+              ))}
             </select>
 
             <label>Password</label>
