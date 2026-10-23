@@ -1,0 +1,110 @@
+/* ---------- Keyframes ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes glow-breathe {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* ---------- Pages ---------- */
+.page {
+  animation: fade-up 0.35s ease-out both;
+}
+
+/* ---------- Staggered lists ---------- */
+.category-card,
+.product-card,
+.note-item,
+.stat-card {
+  animation: fade-up 0.4s ease-out both;
+}
+
+.category-card:nth-child(1), .product-card:nth-child(1), .note-item:nth-child(1), .stat-card:nth-child(1) { animation-delay: 0.04s; }
+.category-card:nth-child(2), .product-card:nth-child(2), .note-item:nth-child(2), .stat-card:nth-child(2) { animation-delay: 0.08s; }
+.category-card:nth-child(3), .product-card:nth-child(3), .note-item:nth-child(3), .stat-card:nth-child(3) { animation-delay: 0.12s; }
+.category-card:nth-child(4), .product-card:nth-child(4), .note-item:nth-child(4), .stat-card:nth-child(4) { animation-delay: 0.16s; }
+.category-card:nth-child(5), .product-card:nth-child(5), .note-item:nth-child(5) { animation-delay: 0.2s; }
+.category-card:nth-child(6), .product-card:nth-child(6), .note-item:nth-child(6) { animation-delay: 0.24s; }
+.category-card:nth-child(n+7), .product-card:nth-child(n+7), .note-item:nth-child(n+7) { animation-delay: 0.28s; }
+
+/* ---------- Modals ---------- */
+.modal-overlay {
+  animation: fade-in 0.2s ease-out both;
+}
+
+.modal {
+  animation: pop-in 0.25s ease-out both;
+}
+
+/* ---------- Buttons: press feedback ---------- */
+.btn-primary:active,
+.btn-secondary:active,
+.btn-danger:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.sidebar-item {
+  transition: color 0.15s ease, border-color 0.15s ease, padding-left 0.15s ease;
+}
+
+.sidebar-item:hover {
+  padding-left: 16px;
+}
+
+/* ---------- Auth screens ---------- */
+.auth-visual-glow {
+  animation: glow-breathe 6s ease-in-out infinite;
+}
+
+.auth-form {
+  animation: fade-up 0.5s ease-out both;
+}
+
+.auth-visual-mark {
+  animation: fade-in 0.8s ease-out both;
+}
+
+.landing-card {
+  animation: pop-in 0.5s ease-out both;
+}
+
+/* ---------- Respect users who turn animations off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
