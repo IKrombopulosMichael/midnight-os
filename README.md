@@ -1,16 +1,11 @@
-# React + Vite
+Midnight OS — Role-Based Organizational Management Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An organizational platform built around controlled access, account verification, and role-based permissions.
 
-Currently, two official plugins are available:
+- **Role-based access control (RBAC):** Each user is assigned an organizational role, and access to features, information, and resources is restricted according to their permissions.
+- **HR-managed account verification:** New account registrations go through a verification and approval process handled by HR before users receive authorized access.
+- **Permission-aware interfaces:** Users only see the dashboards, tools, and information their roles permit them to access.
+- **Controlled onboarding:** Account registration, identity or employment verification, and approval are part of a structured onboarding workflow.
+- **Access separation:** Different organizational roles operate within their own authorized boundaries, helping prevent unauthorized access to restricted information and functionality.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The goal is to provide a realistic organizational environment where access is governed by verified roles, explicit permissions, and administrative approval rather than simply granting every registered user the same access.
